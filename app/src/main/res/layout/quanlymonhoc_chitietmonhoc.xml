@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/light_gray">
+
+    <!-- Giả định bạn có định nghĩa style/DetailValue và colorPrimary, light_gray -->
+    <!-- Nếu không, bạn cần thêm chúng vào styles.xml và colors.xml -->
+
+    <LinearLayout
+        android:id="@+id/header_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:layout_marginTop="20dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp"
+        android:paddingBottom="10dp"
+        android:elevation="4dp">
+
+        <ImageView
+            android:id="@+id/btn_back"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:contentDescription="Quay lại"
+            android:src="@drawable/baseline_arrow_back_24" />
+
+        <TextView
+            android:id="@+id/tv_title_mon_hoc"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="CHI TIẾT MÔN HỌC"
+            android:gravity="center"
+            android:textColor="@android:color/black"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <ImageView
+            android:id="@+id/btn_edit_mon_hoc"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:contentDescription="Sửa thông tin"
+            android:src="@drawable/baseline_mode_edit_24"
+            app:tint="@color/colorPrimary" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/header_bar"
+        android:layout_marginTop="5dp"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Mã Môn học:"
+                    android:textStyle="bold"/>
+
+                <TextView
+                    android:id="@+id/tv_ma_mon_hoc"
+                    style="@style/DetailValue"
+                    android:text="IT101" />
+            </LinearLayout>
+
+            <!-- TÊN MÔN HỌC (Có thể sửa, dùng EditText) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Tên Môn học:"
+                    android:textStyle="bold"/>
+
+                <EditText
+                    android:id="@+id/tv_ten_mon_hoc"
+                    style="@style/DetailValue"
+                    android:text="Lập trình Java"
+                    android:background="@null"
+                    android:enabled="false"
+                    android:inputType="textCapSentences"
+                    android:singleLine="true"/>
+            </LinearLayout>
+
+            <!-- SỐ TÍN CHỈ (Có thể sửa, dùng EditText) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Số Tín chỉ:"
+                    android:textStyle="bold"/>
+
+                <EditText
+                    android:id="@+id/tv_so_tin_chi"
+                    style="@style/DetailValue"
+                    android:text="3"
+                    android:background="@null"
+                    android:enabled="false"
+                    android:inputType="number"
+                    android:singleLine="true"/>
+            </LinearLayout>
+
+            <!-- NGÀNH HỌC (Chỉ xem, dùng TextView) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Ngành học:"
+                    android:textStyle="bold"/>
+
+                <EditText
+                    android:id="@+id/tv_ten_nganh"
+                    style="@style/DetailValue"
+                    android:text="Công nghệ Phần mềm"
+                    android:background="@null"
+                    android:enabled="false"
+                    android:inputType="textCapSentences"
+                    android:singleLine="true"/>
+
+            </LinearLayout>
+
+            <TextView
+                style="@style/DetailLabel"
+                android:layout_marginTop="8dp"
+                android:text="Mô tả tóm tắt:" />
+            <EditText
+                android:id="@+id/tv_mo_ta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="top|start"
+                android:hint="Mô tả tóm tắt môn học (Tùy chọn)"
+                android:inputType="textMultiLine"
+                android:minLines="3"
+                android:minHeight="50dp"
+                android:scrollbars="vertical"
+                android:background="@null"
+                android:enabled="false">
+            </EditText>
+
+            <!-- MÃ CHI TIẾT (Giữ nguyên TextView, dùng cho mục đích ẩn) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="8dp"
+                >
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Mã chi tiết:"
+                    android:textStyle="bold"/>
+                <TextView
+                    android:id="@+id/tv_ma_chi_tiet"
+                    style="@style/DetailValue"
+                    android:text="IT101_2025" />
+            </LinearLayout>
+
+            <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="16dp"
+                app:layout_constraintBottom_toBottomOf="parent">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingBottom="50dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textStyle="bold"
+                        android:text="Nội dung Chi tiết:"/>
+
+                    <EditText
+                        android:id="@+id/tv_thong_tin_chi_tiet"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Nội dung"
+                        android:gravity="top"
+                        android:inputType="textMultiLine"
+                        android:scrollbars="vertical"
+                        android:minHeight="100dp"
+                        android:maxHeight="500dp"
+                        />
+
+                </LinearLayout>
+
+            </ScrollView>
+        </LinearLayout>
+    </ScrollView>
+</RelativeLayout>

@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:background="#FFFFFF"
+    >
+
+    <!-- Header Section -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingBottom="10dp">
+        <ImageView
+            android:id="@+id/ThoatThem"
+            android:layout_width="40dp"
+            android:layout_height="30dp"
+            android:src="@drawable/baseline_arrow_back_24"
+            android:contentDescription="Thoát">
+        </ImageView>
+        <TextView
+            android:id="@+id/textView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:textSize="22dp"
+            android:textStyle="bold"
+            android:text="Thêm giảng viên mới"
+            android:textColor="#00796B"
+            />
+
+    </LinearLayout>
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@id/header_bar"
+        app:layout_constraintBottom_toTopOf="@id/bottom_nav_bar">
+        <!-- Subtitle -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+            <TextView
+                android:id="@+id/textView2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Nhập thông tin giảng viên"
+                android:textSize="16dp"
+                android:layout_marginTop="15dp"
+                android:layout_marginBottom="10dp"
+                android:textColor="#424242"
+                />
+
+            <!-- Input Fields Section -->
+            <LinearLayout
+                android:id="@+id/section_detail_info"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:padding="8dp"
+
+                >
+                <TextView
+                    style="@style/DetailLabel"
+                    android:text="Họ Tên">
+                </TextView>
+                <EditText
+                    android:id="@+id/tv_HoTen"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="nhập họ "
+                    android:textColorHint="#9E9E9E">
+                </EditText>
+                <TextView style="@style/DetailLabel" android:text="Ngày Sinh:" />
+
+
+                <EditText
+                    android:id="@+id/et_NgaySinh"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="1990-01-01"
+                    android:inputType="date"
+                    />
+
+                <Spinner
+                    android:id="@+id/ChonKhoa"
+                    style="@style/DetailLabel"
+                    android:layout_width="match_parent"
+
+                    android:layout_height="wrap_content" />
+
+                <TextView style="@style/DetailLabel" android:text="Giới tính:" />
+                <RadioGroup
+                    android:id="@+id/radioGroupGioiTinh"
+                    style="@style/DetailLabel"
+                    android:orientation="horizontal"
+                    >
+
+                    <RadioButton
+                        android:id="@+id/textNam"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginRight="30dp"
+                        android:text="Nam" />
+
+                    <RadioButton
+                        android:id="@+id/textNu"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Nữ" />
+                </RadioGroup>
+
+                <TextView style="@style/DetailLabel" android:text="Số điện thoại:" />
+                <EditText
+                    android:id="@+id/et_SDT"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="09xxxxxxxx"
+                    android:inputType="phone"
+                    />
+
+                <TextView style="@style/DetailLabel" android:text="Email:" />
+                <EditText
+                    android:id="@+id/et_Email"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="abc@fpt.edu.vn"
+                    android:inputType="textEmailAddress"
+                    />
+
+                <TextView style="@style/DetailLabel" android:text="Trình độ học vấn:" />
+                <EditText
+                    android:id="@+id/et_TrinhDo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Tiến sĩ"
+
+                    />
+
+                <TextView style="@style/DetailLabel" android:text="Chuyên ngành:" />
+                <EditText
+                    android:id="@+id/et_ChuyenNganh"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="CNTT"
+
+                    />
+
+                <TextView style="@style/DetailLabel" android:text="Ngày vào làm:" />
+                <EditText
+                    android:id="@+id/et_NgayVaoLam"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="2010-01-01"
+
+                    />
+
+                <TextView style="@style/DetailLabel" android:text="Tài liệu liên quan" />
+                <Button
+                    android:id="@+id/fab_upload_document"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="16dp"
+                    android:contentDescription="Tải lên Tài liệu"
+                    android:hint="Chọn file"
+                    android:backgroundTint="#00796B"
+                    android:textColor="#FFFFFF"
+                    android:layout_marginTop="8dp"
+                    />
+
+            </LinearLayout>
+            <!-- Action Buttons -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginTop="15dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/addGiangVien"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginRight="20dp"
+                    android:text="Thêm"
+                    android:backgroundTint="#00796B"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold"
+                    />
+
+                <Button
+                    android:id="@+id/HuyAdd"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Hủy"
+                    android:backgroundTint="#E0E0E0"
+                    android:textColor="#616161"
+                    />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+
+</LinearLayout>

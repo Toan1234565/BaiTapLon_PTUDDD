@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/light_gray">
+
+    <LinearLayout
+        android:id="@+id/bottom_nav_bar"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:background="@color/colorPrimary"
+        android:elevation="8dp"
+        android:gravity="center"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <ImageView
+            android:id="@+id/Home"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:contentDescription="Trang chủ"
+            android:padding="12dp"
+            android:src="@drawable/home" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/header_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="8dp"
+        android:layout_marginTop="10dp"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/QuayLai_ChiTietSV"
+            android:layout_width="40dp"
+            android:layout_height="32dp"
+            android:src="@drawable/baseline_arrow_back_24"
+            android:contentDescription="Quay Lại"
+            android:padding="4dp"/>
+
+        <TextView
+            android:id="@+id/TenGiaoVien"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="Chi Tiết Sinh Viên"
+            android:textAlignment="center"
+            android:textColor="@android:color/black"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+        <View
+            android:layout_width="40dp"
+            android:layout_height="match_parent"/>
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintTop_toBottomOf="@id/header_bar"
+        app:layout_constraintBottom_toTopOf="@id/bottom_nav_bar">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="16dp"
+                android:layout_marginBottom="16dp"
+                android:background="#FFE0E0" >
+                <ImageView
+                    android:id="@+id/AnhDaiDien"
+                    android:layout_width="100dp"
+                    android:layout_height="100dp"
+                    android:background="@android:color/white"
+                     android:src="@android:drawable/ic_menu_gallery"
+                    android:contentDescription="Ảnh đại diện"
+                    android:scaleType="centerCrop"
+                    android:layout_marginEnd="16dp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tv_MaSV"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textStyle="bold"
+                        android:textSize="16sp"
+                        android:textColor="@android:color/black" />
+
+                    <TextView
+                        android:id="@+id/tv_HoTen_SV"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textStyle="bold"
+                        android:textSize="18sp"
+                        android:textColor="@android:color/black" />
+
+                    <TextView
+                        android:id="@+id/tv_TenKhoa_SV"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textSize="14sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/section_detail_info"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="8dp"
+                android:background="@android:color/white">
+                <TextView style="@style/DetailLabel" android:text="Tên lớp:" />
+                <EditText
+                    android:id="@+id/et_LopHoc"
+                    style="@style/DetailValue"
+                    android:text="KTPM04"
+                    android:inputType="date"
+                    android:enabled="false"
+                    />
+                <TextView style="@style/DetailLabel" android:text="Ngày Sinh:" />
+                <EditText
+                    android:id="@+id/et_NgaySinh_SV"
+                    style="@style/DetailValue"
+                    android:text="1990-01-01"
+                    android:inputType="date"
+                    android:enabled="false"
+                    />
+
+                <TextView style="@style/DetailLabel" android:text="Giới tính:" />
+                <EditText
+                    android:id="@+id/et_GioiTinh_SV"
+                    style="@style/DetailValue"
+                    android:text="Nam"
+                    android:enabled="false"
+                    />
+
+                <TextView style="@style/DetailLabel" android:text="Số điện thoại:" />
+                <EditText
+                    android:id="@+id/et_SDT_SV"
+                    style="@style/DetailValue"
+                    android:text="09xxxxxxxx"
+                    android:inputType="phone"
+                    android:enabled="false"
+                    />
+
+                <TextView style="@style/DetailLabel" android:text="Email:" />
+                <EditText
+                    android:id="@+id/et_Email_SV"
+                    style="@style/DetailValue"
+                    android:text="abc@fpt.edu.vn"
+                    android:inputType="textEmailAddress"
+                    android:enabled="false"
+                    />
+                <TextView style="@style/DetailLabel" android:text="Dịa chỉ:" />
+                <EditText
+                    android:id="@+id/et_DiaChi_SV"
+                    style="@style/DetailValue"
+                    android:text="Thần đồng - Bình sơn - Lục nam - Bắc Giang"
+                    android:inputType="textEmailAddress"
+                    android:enabled="false"
+                    />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

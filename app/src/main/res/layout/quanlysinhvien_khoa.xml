@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/light_gray">
+    <LinearLayout
+    android:id="@+id/toolbar_khoa"
+    android:layout_width="match_parent"
+    android:layout_height="?attr/actionBarSize"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:elevation="4dp"
+    android:paddingStart="8dp"
+    android:paddingEnd="16dp">
+
+    <ImageView
+        android:id="@+id/QuayLai"
+        android:layout_width="40dp"
+        android:layout_height="32dp"
+        android:src="@drawable/baseline_arrow_back_24"
+        android:contentDescription="Quay Lại"
+        android:padding="4dp"/>
+
+    <TextView
+        android:id="@+id/textView_title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:text="Quản lý các khoa"
+        android:textAlignment="center"
+        android:textSize="20sp"
+        android:textStyle="bold" />
+
+</LinearLayout>
+
+    <TextView
+        android:id="@+id/textView_subtitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Danh sách các khoa"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="@color/text_primary"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="10dp"
+        android:background="@color/white"
+        android:layout_marginTop="8dp"
+        android:elevation="2dp"/>
+
+    <ListView
+        android:id="@+id/listview_danhsachkhoa"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:divider="@color/medium_gray"
+        android:dividerHeight="1dp"
+        android:layout_marginTop="8dp"
+        android:paddingHorizontal="8dp"
+        android:background="@color/white" />
+
+</LinearLayout>
